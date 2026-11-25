@@ -17,6 +17,18 @@ public class MainActivity extends AppCompatActivity {
         com.example.fixy.database.DatabaseHelper.getInstance(this).getWritableDatabase();
         com.example.fixy.service.AuthService auth = new com.example.fixy.service.AuthService(this);
         auth.creerAdminParDefaut();
+        int c1 = auth.connecter("yasminebenamara85@gmail.com", "Admin123");
+        android.util.Log.d("TEST_LOGIN", "Bon mot de passe : " + c1 + " (attendu 0)");
+        android.util.Log.d("TEST_LOGIN", "Connecte : " + auth.estConnecte() + ", role : " + auth.getRoleConnecte());
+
+        auth.deconnecter();
+        android.util.Log.d("TEST_LOGIN", "Apres deconnexion : " + auth.estConnecte() + " (attendu false)");
+
+        int c2 = auth.connecter("admin@fixy.com", "mauvais");
+        android.util.Log.d("TEST_LOGIN", "Mauvais mot de passe : " + c2 + " (attendu 7)");
+
+        int c3 = auth.connecter("inconnu@test.com", "123456");
+        android.util.Log.d("TEST_LOGIN", "Email inconnu : " + c3 + " (attendu 7)");
 
         int r1 = auth.inscrire("Ali", "55123456", "ali@test.com", "123456",
                 com.example.fixy.model.User.ROLE_CLIENT, 0);

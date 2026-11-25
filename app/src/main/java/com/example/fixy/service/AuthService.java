@@ -1,4 +1,5 @@
 package com.example.fixy.service;
+import com.example.fixy.util.SessionManager;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteConstraintException;
@@ -18,11 +19,16 @@ public class AuthService {
     public static final int ERR_EMAIL_EXISTE = 4;
     public static final int ERR_TEL_EXISTE = 5;
     public static final int ERR_INCONNUE = 6;
+    public static final int ERR_IDENTIFIANTS = 7;
+    public static final int ERR_COMPTE_SUSPENDU = 8;
 
     private final UserDao userDao;
 
+    private final SessionManager session;
+
     public AuthService(Context context) {
         userDao = new UserDao(context);
+        session = new SessionManager(context);
     }
 
     public int inscrire(String nom, String telephone, String email,
@@ -68,5 +74,37 @@ public class AuthService {
             inscrire("Administrateur", "94529549", "yasminebenamara85@gmail.com",
                     "Admin123", User.ROLE_ADMIN, 0);
         }
+    }
+    public int connecter(String email, String motDePasse) {
+        email = email == null ? "" : email.trim().toLowerCase();
+        if (email.isEmpty() || motDePasse == null || motDePasse.isEmpty()) {
+            return ERR_CHAMPS_VIDES;
+        }
+
+        User u = userDao.getByEmail(email);
+
+        // Même message pour "email inconnu" et "mauvais mot de passe" :
+        // on ne révèle pas quels emails existent.
+        if (u == null || !PasswordUtils.verifier(motDePasse, u.getSel(), u.getMotDePasseHash())) {
+            return ERR_IDENTIFIANTS;
+        }
+        if (!u.isActif()) {
+            return ERR_COMPTE_SUSPENDU;
+        }
+
+        session.creerSession(u);
+        return OK;
+    }
+
+    public void deconnecter() {
+        session.deconnecter();
+    }
+
+    public boolean estConnecte() {
+        return session.estConnecte();
+    }
+
+    public String getRoleConnecte() {
+        return session.getRole();
     }
 }
