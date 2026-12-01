@@ -2,4 +2,14 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="fx_background">#F4F6FA</color>
+    <color name="fx_surface">#FFFFFF</color>
+    <color name="fx_stroke">#E1E5EC</color>
+    <color name="fx_text">#101828</color>
+    <color name="fx_text_secondary">#667085</color>
+    <color name="fx_primary">#2F80ED</color>
+    <color name="fx_primary_soft">#E3EEFD</color>
+    <color name="fx_on_primary">#FFFFFF</color>
+    <color name="fx_danger">#DC2626</color>
+    <color name="fx_danger_bg">#FDECEC</color>
 </resources>

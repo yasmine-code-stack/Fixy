@@ -1,8 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.Fixy" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/fx_primary</item>
+        <item name="colorOnPrimary">@color/fx_on_primary</item>
+        <item name="android:colorBackground">@color/fx_background</item>
+        <item name="colorSurface">@color/fx_surface</item>
+        <item name="colorOnSurface">@color/fx_text</item>
+        <item name="colorOnSurfaceVariant">@color/fx_text_secondary</item>
+        <item name="colorOutline">@color/fx_stroke</item>
+        <item name="colorSecondaryContainer">@color/fx_primary_soft</item>
     </style>
 
     <style name="Theme.Fixy" parent="Base.Theme.Fixy" />
