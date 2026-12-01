@@ -58,4 +58,11 @@
     <string name="home_client">Espace Client</string>
     <string name="home_artisan">Espace Artisan</string>
     <string name="home_admin">Espace Administrateur</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_requests">Demandes</string>
+    <string name="nav_missions">Missions</string>
+    <string name="nav_profile">Profil</string>
+    <string name="cd_theme">Changer le thème</string>
+    <string name="cd_notifications">Alertes</string>
+    <string name="cd_logout">Se déconnecter</string>
 </resources>
