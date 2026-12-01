@@ -28,4 +28,15 @@ public class MetierDao {
         }
         return liste;
     }
+    // Nom du métier d'un artisan (à partir de l'id de son compte utilisateur)
+    public String getNomMetierDeUtilisateur(long utilisateurId) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        try (Cursor c = db.rawQuery(
+                "SELECT m.nom FROM artisan a " +
+                        "JOIN metier m ON m.id = a.metier_id " +
+                        "WHERE a.utilisateur_id = ?",
+                new String[]{String.valueOf(utilisateurId)})) {
+            return c.moveToFirst() ? c.getString(0) : null;
+        }
+    }
 }
