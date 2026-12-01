@@ -141,7 +141,19 @@
                             app:strokeColor="@color/fx_danger" />
                     </LinearLayout>
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPause"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/btn_pause"
+                        android:textColor="@color/fx_text"
+                        app:cornerRadius="12dp"
+                        app:strokeColor="@color/fx_stroke" />
+
                     <TextView
+                        android:id="@+id/tvStatutMsg"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
