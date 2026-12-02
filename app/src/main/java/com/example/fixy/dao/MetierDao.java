@@ -39,4 +39,34 @@ public class MetierDao {
             return c.moveToFirst() ? c.getString(0) : null;
         }
     }
+    // Vrai si un autre métier porte déjà ce nom (exceptId = 0 pour un ajout)
+    public boolean nomExiste(String nom, long exceptId) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        try (Cursor c = db.rawQuery(
+                "SELECT 1 FROM metier WHERE LOWER(nom) = LOWER(?) AND id != ?",
+                new String[]{nom, String.valueOf(exceptId)})) {
+            return c.moveToFirst();
+        }
+    }
+
+    public long ajouter(String nom) {
+        android.content.ContentValues v = new android.content.ContentValues();
+        v.put("nom", nom);
+        return helper.getWritableDatabase().insert("metier", null, v);
+    }
+
+    public boolean renommer(long id, String nom) {
+        android.content.ContentValues v = new android.content.ContentValues();
+        v.put("nom", nom);
+        return helper.getWritableDatabase().update("metier", v, "id = ?",
+                new String[]{String.valueOf(id)}) > 0;
+    }
+    // Retrouve un métier par le début de son nom (0 si introuvable)
+    public long getIdParRacine(String racine) {
+        SQLiteDatabase db = helper.getReadableDatabase();
+        try (Cursor c = db.rawQuery("SELECT id FROM metier WHERE nom LIKE ? LIMIT 1",
+                new String[]{racine + "%"})) {
+            return c.moveToFirst() ? c.getLong(0) : 0;
+        }
+    }
 }

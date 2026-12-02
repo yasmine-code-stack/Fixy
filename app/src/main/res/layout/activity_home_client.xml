@@ -187,6 +187,16 @@
                         android:textStyle="bold" />
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAllArtisans"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/all_artisans"
+                android:textColor="@color/fx_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/fx_stroke" />
 
             <TextView
                 android:layout_width="wrap_content"

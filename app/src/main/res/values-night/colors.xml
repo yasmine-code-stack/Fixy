@@ -10,4 +10,7 @@
     <color name="fx_on_primary">#0B1220</color>
     <color name="fx_danger">#F87171</color>
     <color name="fx_danger_bg">#3A1A1A</color>
+    <color name="fx_success">#4ADE80</color>
+    <color name="fx_warning">#FBBF24</color>
+
 </resources>

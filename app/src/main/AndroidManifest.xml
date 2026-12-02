@@ -27,6 +27,11 @@
         <activity android:name=".ui.artisan.ArtisanHomeActivity" android:exported="false" />
         <activity android:name=".ui.admin.AdminHomeActivity" android:exported="false" />
 
+        <activity android:name=".ui.admin.AdminListeActivity" android:exported="false" />
+        <activity android:name=".ui.client.ArtisansListeActivity" android:exported="false" />
+        <activity android:name=".ui.artisan.ProfilArtisanActivity" android:exported="false" />
+
+        <activity android:name=".ui.client.ProfilArtisanClientActivity" android:exported="false" />
     </application>
 
 </manifest>

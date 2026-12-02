@@ -3,7 +3,9 @@ package com.example.fixy.ui;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
-
+import android.widget.Toast;
+import com.example.fixy.dao.UserDao;
+import com.example.fixy.model.User;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.fixy.R;
@@ -31,7 +33,14 @@ public abstract class BaseHomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         session = new SessionManager(this);
-
+        // Compte suspendu pendant que la session était ouverte -> on la ferme
+        User compte = new UserDao(this).getById(session.getUserId());
+        if (compte == null || !compte.isActif()) {
+            new AuthService(this).deconnecter();
+            Toast.makeText(this, R.string.err_compte_suspendu, Toast.LENGTH_LONG).show();
+            Navigation.ouvrirLogin(this);
+            return;
+        }
         // Accès limité selon le rôle : non connecté ou mauvais rôle -> connexion
         if (!session.estConnecte() || !roleAttendu().equals(session.getRole())) {
             Navigation.ouvrirLogin(this);

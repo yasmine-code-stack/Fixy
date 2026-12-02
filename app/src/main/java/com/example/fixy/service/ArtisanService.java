@@ -3,7 +3,13 @@ package com.example.fixy.service;
 import android.content.Context;
 
 import com.example.fixy.dao.ArtisanDao;
+import com.example.fixy.dao.PhotoDao;
 import com.example.fixy.model.Artisan;
+import com.example.fixy.model.ArtisanInfo;
+import com.example.fixy.model.PhotoRealisation;
+
+import java.io.File;
+import java.util.List;
 
 public class ArtisanService {
 
@@ -16,9 +22,11 @@ public class ArtisanService {
     public static final int ERR_EN_INTERVENTION = 6;
 
     private final ArtisanDao dao;
+    private final PhotoDao photoDao;
 
     public ArtisanService(Context context) {
         dao = new ArtisanDao(context);
+        photoDao = new PhotoDao(context);
     }
 
     public Artisan getProfil(long utilisateurId) {
@@ -46,7 +54,7 @@ public class ArtisanService {
         return OK;
     }
 
-    // A2 : changer son statut (DISPONIBLE, EN_PAUSE avec heure de retour, HORS_LIGNE)
+    // A2 : changer son statut
     public int changerStatut(long utilisateurId, String statut, String heureRetour) {
         Artisan a = dao.getByUtilisateurId(utilisateurId);
         if (a == null) return ERR_INTROUVABLE;
@@ -66,5 +74,28 @@ public class ArtisanService {
         dao.mettreAJourStatut(a.getId(), statut,
                 Artisan.STATUT_EN_PAUSE.equals(statut) ? heureRetour : null);
         return OK;
+    }
+
+    // ----- Photos de réalisations -----
+    public List<PhotoRealisation> getPhotos(long artisanId) {
+        return photoDao.lister(artisanId);
+    }
+
+    public void ajouterPhoto(long artisanId, String chemin) {
+        photoDao.ajouter(artisanId, chemin);
+    }
+
+    public void supprimerPhoto(long photoId) {
+        String chemin = photoDao.supprimer(photoId);
+        if (chemin != null) new File(chemin).delete();
+    }
+
+    // ----- Consultation par le client -----
+    public List<ArtisanInfo> getListe(long metierId) {
+        return dao.getListe(metierId);
+    }
+
+    public ArtisanInfo getInfo(long artisanId) {
+        return dao.getInfo(artisanId);
     }
 }

@@ -1,9 +1,11 @@
 package com.example.fixy.ui.client;
 
+import android.content.Intent;
 import android.view.View;
 import android.widget.Toast;
 
 import com.example.fixy.R;
+import com.example.fixy.dao.MetierDao;
 import com.example.fixy.model.User;
 import com.example.fixy.ui.BaseHomeActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -16,10 +18,19 @@ public class ClientHomeActivity extends BaseHomeActivity {
 
     @Override
     protected void onAccueilPret() {
-        // Pour l'instant, ces éléments ne sont pas encore branchés (Sprint 4)
-        int[] bientot = {R.id.btnNewRequest, R.id.btnBell,
-                R.id.cardPlomberie, R.id.cardElectricite,
-                R.id.cardMecanique, R.id.cardPeinture};
+        // C1 : un métier ouvre la liste des artisans de ce métier
+        ouvrirParMetier(R.id.cardPlomberie, "Plomb", R.string.metier_plomberie);
+        ouvrirParMetier(R.id.cardElectricite, "Électric", R.string.metier_electricite);
+        ouvrirParMetier(R.id.cardMecanique, "Mécan", R.string.metier_mecanique);
+        ouvrirParMetier(R.id.cardPeinture, "Peint", R.string.metier_peinture);
+
+        View tous = findViewById(R.id.btnAllArtisans);
+        if (tous != null) {
+            tous.setOnClickListener(v -> ouvrirListe(0, getString(R.string.all_artisans)));
+        }
+
+        // Pas encore branchés : Sprint 4 (demandes) et alertes
+        int[] bientot = {R.id.btnNewRequest, R.id.btnBell};
         for (int id : bientot) {
             View v = findViewById(id);
             if (v != null) v.setOnClickListener(x -> messageBientot());
@@ -31,6 +42,20 @@ public class ClientHomeActivity extends BaseHomeActivity {
             if (item.getItemId() != R.id.nav_home) messageBientot();
             return item.getItemId() == R.id.nav_home;
         });
+    }
+
+    private void ouvrirParMetier(int cardId, String racine, int titreRes) {
+        findViewById(cardId).setOnClickListener(v -> {
+            long id = new MetierDao(this).getIdParRacine(racine);
+            // -1 : métier renommé ou supprimé -> liste vide plutôt que tous les artisans
+            ouvrirListe(id > 0 ? id : -1, getString(titreRes));
+        });
+    }
+
+    private void ouvrirListe(long metierId, String titre) {
+        startActivity(new Intent(this, ArtisansListeActivity.class)
+                .putExtra(ArtisansListeActivity.EXTRA_METIER_ID, metierId)
+                .putExtra(ArtisansListeActivity.EXTRA_TITRE, titre));
     }
 
     private void messageBientot() {
