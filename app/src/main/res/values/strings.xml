@@ -129,4 +129,17 @@
     <string name="status_label_pause">En pause</string>
     <string name="status_label_pause_until">En pause · retour à %1$s</string>
     <string name="status_label_offline">Hors ligne</string>
+    <string name="btn_use_location">📍 Utiliser ma position actuelle</string>
+    <string name="position_saved">Position enregistrée</string>
+    <string name="position_unknown">Position non définie</string>
+    <string name="err_location">Position indisponible. Activez la localisation et autorisez l’accès.</string>
+    <string name="distance_m">%1$d m</string>
+    <string name="distance_km">%1$s km</string>
+    <string name="distance_unknown">Distance inconnue</string>
+    <string name="desc_artisans_sorted">Triés du plus proche au plus loin.</string>
+    <string name="my_favorites">Mes favoris</string>
+    <string name="btn_my_favorites">♥ Mes favoris</string>
+    <string name="btn_favorite">♡ Ajouter aux favoris</string>
+    <string name="btn_unfavorite">♥ Retirer des favoris</string>
+    <string name="favorites_empty">Aucun favori pour le moment.</string>
 </resources>

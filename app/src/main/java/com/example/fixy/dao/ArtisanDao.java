@@ -4,11 +4,13 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import com.example.fixy.model.ArtisanInfo;
-import java.util.ArrayList;
-import java.util.List;
+
 import com.example.fixy.database.DatabaseHelper;
 import com.example.fixy.model.Artisan;
+import com.example.fixy.model.ArtisanInfo;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ArtisanDao {
 
@@ -49,25 +51,18 @@ public class ArtisanDao {
                 new String[]{String.valueOf(artisanId)}) > 0;
     }
 
-    private Artisan versArtisan(Cursor c) {
-        Artisan a = new Artisan();
-        a.setId(c.getLong(c.getColumnIndexOrThrow("id")));
-        a.setUtilisateurId(c.getLong(c.getColumnIndexOrThrow("utilisateur_id")));
-        a.setMetierId(c.getLong(c.getColumnIndexOrThrow("metier_id")));   // NULL -> 0
-        a.setTarifHoraire(c.getDouble(c.getColumnIndexOrThrow("tarif_horaire")));
-        a.setDescription(c.getString(c.getColumnIndexOrThrow("description")));
-        a.setZone(c.getString(c.getColumnIndexOrThrow("zone")));
-        a.setStatut(c.getString(c.getColumnIndexOrThrow("statut")));
-        a.setHeureRetour(c.getString(c.getColumnIndexOrThrow("heure_retour")));
-        a.setScore(c.getDouble(c.getColumnIndexOrThrow("score")));
-        a.setVerifie(c.getInt(c.getColumnIndexOrThrow("verifie")) == 1);
-        a.setLatitude(c.getDouble(c.getColumnIndexOrThrow("latitude")));
-        a.setLongitude(c.getDouble(c.getColumnIndexOrThrow("longitude")));
-        return a;
+    public void mettreAJourPosition(long artisanId, double latitude, double longitude) {
+        ContentValues v = new ContentValues();
+        v.put("latitude", latitude);
+        v.put("longitude", longitude);
+        helper.getWritableDatabase().update("artisan", v, "id = ?",
+                new String[]{String.valueOf(artisanId)});
     }
+
+    // ---------- Consultation par le client ----------
     private static final String SELECT_INFO =
             "SELECT a.id, u.id, u.nom, m.nom, a.description, a.zone, a.statut, a.heure_retour, " +
-                    "a.tarif_horaire, a.score, a.verifie " +
+                    "a.tarif_horaire, a.score, a.verifie, a.latitude, a.longitude " +
                     "FROM artisan a " +
                     "JOIN utilisateur u ON u.id = a.utilisateur_id " +
                     "JOIN metier m ON m.id = a.metier_id ";
@@ -97,6 +92,18 @@ public class ArtisanDao {
         }
     }
 
+    // Artisans favoris d'un client (C16)
+    public List<ArtisanInfo> getFavoris(long clientId) {
+        List<ArtisanInfo> liste = new ArrayList<>();
+        try (Cursor c = helper.getReadableDatabase().rawQuery(
+                SELECT_INFO + "JOIN favori f ON f.artisan_id = a.id " +
+                        "WHERE f.client_id = ? AND u.actif = 1 ORDER BY u.nom",
+                new String[]{String.valueOf(clientId)})) {
+            while (c.moveToNext()) liste.add(versInfo(c));
+        }
+        return liste;
+    }
+
     private ArtisanInfo versInfo(Cursor c) {
         ArtisanInfo i = new ArtisanInfo();
         i.artisanId = c.getLong(0);
@@ -110,6 +117,28 @@ public class ArtisanDao {
         i.tarif = c.getDouble(8);
         i.score = c.getDouble(9);
         i.verifie = c.getInt(10) == 1;
+        i.aPosition = !c.isNull(11) && !c.isNull(12);
+        if (i.aPosition) {
+            i.latitude = c.getDouble(11);
+            i.longitude = c.getDouble(12);
+        }
         return i;
+    }
+
+    private Artisan versArtisan(Cursor c) {
+        Artisan a = new Artisan();
+        a.setId(c.getLong(c.getColumnIndexOrThrow("id")));
+        a.setUtilisateurId(c.getLong(c.getColumnIndexOrThrow("utilisateur_id")));
+        a.setMetierId(c.getLong(c.getColumnIndexOrThrow("metier_id")));   // NULL -> 0
+        a.setTarifHoraire(c.getDouble(c.getColumnIndexOrThrow("tarif_horaire")));
+        a.setDescription(c.getString(c.getColumnIndexOrThrow("description")));
+        a.setZone(c.getString(c.getColumnIndexOrThrow("zone")));
+        a.setStatut(c.getString(c.getColumnIndexOrThrow("statut")));
+        a.setHeureRetour(c.getString(c.getColumnIndexOrThrow("heure_retour")));
+        a.setScore(c.getDouble(c.getColumnIndexOrThrow("score")));
+        a.setVerifie(c.getInt(c.getColumnIndexOrThrow("verifie")) == 1);
+        a.setLatitude(c.getDouble(c.getColumnIndexOrThrow("latitude")));
+        a.setLongitude(c.getDouble(c.getColumnIndexOrThrow("longitude")));
+        return a;
     }
 }

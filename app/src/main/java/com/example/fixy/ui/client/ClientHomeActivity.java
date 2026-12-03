@@ -28,6 +28,14 @@ public class ClientHomeActivity extends BaseHomeActivity {
         if (tous != null) {
             tous.setOnClickListener(v -> ouvrirListe(0, getString(R.string.all_artisans)));
         }
+        View favoris = findViewById(R.id.btnFavoris);
+        if (favoris != null) {
+            favoris.setOnClickListener(v -> startActivity(
+                    new Intent(this, ArtisansListeActivity.class)
+                            .putExtra(ArtisansListeActivity.EXTRA_FAVORIS, true)
+                            .putExtra(ArtisansListeActivity.EXTRA_TITRE,
+                                    getString(R.string.my_favorites))));
+        }
 
         // Pas encore branchés : Sprint 4 (demandes) et alertes
         int[] bientot = {R.id.btnNewRequest, R.id.btnBell};

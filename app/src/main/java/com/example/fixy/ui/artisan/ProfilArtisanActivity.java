@@ -24,6 +24,7 @@ import com.example.fixy.model.User;
 import com.example.fixy.service.ArtisanService;
 import com.example.fixy.ui.Navigation;
 import com.example.fixy.util.ImageUtils;
+import com.example.fixy.util.LocationHelper;
 import com.example.fixy.util.SessionManager;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -33,11 +34,12 @@ public class ProfilArtisanActivity extends AppCompatActivity {
 
     private ArtisanService service;
     private SessionManager session;
+    private LocationHelper locationHelper;
     private long artisanId;
     private Spinner spMetier;
     private TextInputEditText etTarif, etZone, etDescription;
     private LinearLayout containerPhotos;
-    private TextView tvNoPhotos;
+    private TextView tvNoPhotos, tvPosition;
 
     // Sélecteur de photo de la galerie
     private final ActivityResultLauncher<String> choisirPhoto =
@@ -58,17 +60,20 @@ public class ProfilArtisanActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profil_artisan);
 
         service = new ArtisanService(this);
+        locationHelper = new LocationHelper(this);
         spMetier = findViewById(R.id.spMetier);
         etTarif = findViewById(R.id.etTarif);
         etZone = findViewById(R.id.etZone);
         etDescription = findViewById(R.id.etDescription);
         containerPhotos = findViewById(R.id.containerPhotos);
         tvNoPhotos = findViewById(R.id.tvNoPhotos);
+        tvPosition = findViewById(R.id.tvPosition);
 
         List<Metier> metiers = new MetierDao(this).getTous();
         spMetier.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, metiers));
 
+        tvPosition.setText(R.string.position_unknown);
         Artisan a = service.getProfil(session.getUserId());
         if (a != null) {
             artisanId = a.getId();
@@ -81,11 +86,15 @@ public class ProfilArtisanActivity extends AppCompatActivity {
             if (a.getTarifHoraire() > 0) etTarif.setText(String.valueOf(a.getTarifHoraire()));
             if (a.getZone() != null) etZone.setText(a.getZone());
             if (a.getDescription() != null) etDescription.setText(a.getDescription());
+            if (a.getLatitude() != 0 || a.getLongitude() != 0) {
+                tvPosition.setText(R.string.position_saved);
+            }
         }
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnSave).setOnClickListener(v -> enregistrer());
         findViewById(R.id.btnAddPhoto).setOnClickListener(v -> choisirPhoto.launch("image/*"));
+        findViewById(R.id.btnLocate).setOnClickListener(v -> localiser());
 
         afficherPhotos();
     }
@@ -109,6 +118,25 @@ public class ProfilArtisanActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, ArtisanMessages.get(this, r), Toast.LENGTH_LONG).show();
         }
+    }
+
+    // ---------- Position GPS ----------
+    private void localiser() {
+        locationHelper.demander(new LocationHelper.Callback() {
+            @Override
+            public void onPosition(double latitude, double longitude) {
+                service.enregistrerPosition(session.getUserId(), latitude, longitude);
+                tvPosition.setText(R.string.position_saved);
+                Toast.makeText(ProfilArtisanActivity.this,
+                        R.string.position_saved, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onEchec() {
+                Toast.makeText(ProfilArtisanActivity.this,
+                        R.string.err_location, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 
     // ---------- Photos de réalisations ----------

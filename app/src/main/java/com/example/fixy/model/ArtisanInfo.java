@@ -13,4 +13,10 @@ public class ArtisanInfo {
     public double tarif;
     public double score;
     public boolean verifie;
+
+    // Position et distance
+    public double latitude;
+    public double longitude;
+    public boolean aPosition;
+    public double distanceKm = -1;     // -1 : distance inconnue
 }

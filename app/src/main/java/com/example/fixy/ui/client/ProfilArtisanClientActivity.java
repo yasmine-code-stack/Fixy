@@ -16,11 +16,13 @@ import com.example.fixy.model.ArtisanInfo;
 import com.example.fixy.model.PhotoRealisation;
 import com.example.fixy.model.User;
 import com.example.fixy.service.ArtisanService;
+import com.example.fixy.service.ClientService;
 import com.example.fixy.ui.Navigation;
 import com.example.fixy.util.ImageUtils;
 import com.example.fixy.util.SessionManager;
 import com.example.fixy.util.StatutUi;
 import com.example.fixy.util.TexteUtils;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
 
@@ -28,22 +30,30 @@ public class ProfilArtisanClientActivity extends AppCompatActivity {
 
     public static final String EXTRA_ARTISAN_ID = "artisan_id";
 
+    private ClientService clientService;
+    private SessionManager session;
+    private MaterialButton btnFavori;
+    private long artisanId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        SessionManager session = new SessionManager(this);
+        session = new SessionManager(this);
         if (!session.estConnecte() || !User.ROLE_CLIENT.equals(session.getRole())) {
             Navigation.ouvrirLogin(this);
             return;
         }
 
         ArtisanService service = new ArtisanService(this);
+        clientService = new ClientService(this);
+
         ArtisanInfo a = service.getInfo(getIntent().getLongExtra(EXTRA_ARTISAN_ID, 0));
         if (a == null) {            // artisan introuvable ou compte suspendu
             finish();
             return;
         }
+        artisanId = a.artisanId;
 
         setContentView(R.layout.activity_artisan_detail);
 
@@ -73,10 +83,20 @@ public class ProfilArtisanClientActivity extends AppCompatActivity {
 
         afficherPhotos(service.getPhotos(a.artisanId));
 
+        // C16 : favori
+        btnFavori = findViewById(R.id.btnFavori);
+        majBoutonFavori(clientService.estFavori(session.getUserId(), artisanId));
+        btnFavori.setOnClickListener(v ->
+                majBoutonFavori(clientService.basculerFavori(session.getUserId(), artisanId)));
+
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         // Branché au Sprint 4 (demandes et devis)
         findViewById(R.id.btnRequest).setOnClickListener(v ->
                 Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
+    }
+
+    private void majBoutonFavori(boolean favori) {
+        btnFavori.setText(favori ? R.string.btn_unfavorite : R.string.btn_favorite);
     }
 
     private void afficherPhotos(List<PhotoRealisation> photos) {

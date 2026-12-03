@@ -98,4 +98,9 @@ public class ArtisanService {
     public ArtisanInfo getInfo(long artisanId) {
         return dao.getInfo(artisanId);
     }
+    // ----- Position de l'artisan -----
+    public void enregistrerPosition(long utilisateurId, double latitude, double longitude) {
+        Artisan a = dao.getByUtilisateurId(utilisateurId);
+        if (a != null) dao.mettreAJourPosition(a.getId(), latitude, longitude);
+    }
 }
