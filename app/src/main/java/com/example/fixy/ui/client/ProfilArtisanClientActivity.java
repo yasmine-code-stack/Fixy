@@ -6,6 +6,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -91,8 +92,11 @@ public class ProfilArtisanClientActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         // Branché au Sprint 4 (demandes et devis)
+        // « Demander un devis » ouvre une nouvelle demande, avec le métier de cet artisan
+        final String metierNom = a.metier;
         findViewById(R.id.btnRequest).setOnClickListener(v ->
-                Toast.makeText(this, R.string.coming_soon, Toast.LENGTH_SHORT).show());
+                startActivity(new Intent(this, NouvelleDemandeActivity.class)
+                        .putExtra(NouvelleDemandeActivity.EXTRA_METIER_NOM, metierNom)));
     }
 
     private void majBoutonFavori(boolean favori) {

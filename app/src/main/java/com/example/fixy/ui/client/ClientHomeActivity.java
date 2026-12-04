@@ -38,11 +38,15 @@ public class ClientHomeActivity extends BaseHomeActivity {
         }
 
         // Pas encore branchés : Sprint 4 (demandes) et alertes
-        int[] bientot = {R.id.btnNewRequest, R.id.btnBell};
-        for (int id : bientot) {
-            View v = findViewById(id);
-            if (v != null) v.setOnClickListener(x -> messageBientot());
+
+        // C5 : nouvelle demande (la cloche sera branchée à la partie 2)
+        View nouvelle = findViewById(R.id.btnNewRequest);
+        if (nouvelle != null) {
+            nouvelle.setOnClickListener(v ->
+                    startActivity(new Intent(this, NouvelleDemandeActivity.class)));
         }
+        View cloche = findViewById(R.id.btnBell);
+        if (cloche != null) cloche.setOnClickListener(x -> messageBientot());
 
         BottomNavigationView nav = findViewById(R.id.bottomNav);
         nav.setSelectedItemId(R.id.nav_home);

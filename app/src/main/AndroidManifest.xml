@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
     <application
         android:name=".FixyApp"
         android:allowBackup="true"
@@ -14,6 +16,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Fixy">
 
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <activity
             android:name=".ui.auth.LoginActivity"
             android:exported="true">
@@ -24,15 +36,19 @@
         </activity>
 
         <activity android:name=".ui.auth.RegisterActivity" android:exported="false" />
+
         <activity android:name=".ui.client.ClientHomeActivity" android:exported="false" />
-        <activity android:name=".ui.artisan.ArtisanHomeActivity" android:exported="false" />
-        <activity android:name=".ui.admin.AdminHomeActivity" android:exported="false" />
-
-        <activity android:name=".ui.admin.AdminListeActivity" android:exported="false" />
         <activity android:name=".ui.client.ArtisansListeActivity" android:exported="false" />
-        <activity android:name=".ui.artisan.ProfilArtisanActivity" android:exported="false" />
-
         <activity android:name=".ui.client.ProfilArtisanClientActivity" android:exported="false" />
+        <activity android:name=".ui.client.NouvelleDemandeActivity" android:exported="false" />
+
+        <activity android:name=".ui.artisan.ArtisanHomeActivity" android:exported="false" />
+        <activity android:name=".ui.artisan.ProfilArtisanActivity" android:exported="false" />
+        <activity android:name=".ui.artisan.DemandeDetailArtisanActivity" android:exported="false" />
+
+        <activity android:name=".ui.admin.AdminHomeActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminListeActivity" android:exported="false" />
+
     </application>
 
 </manifest>

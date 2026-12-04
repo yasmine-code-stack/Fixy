@@ -243,18 +243,19 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Fixy.Card"
+            <LinearLayout
+                android:id="@+id/containerDemandes"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp"
-                    android:text="@string/empty_nearby_requests"
-                    android:textColor="@color/fx_text_secondary" />
-            </com.google.android.material.card.MaterialCardView>
+            <TextView
+                android:id="@+id/tvNoDemandes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/empty_nearby_requests"
+                android:textColor="@color/fx_text_secondary" />
+
         </LinearLayout>
     </ScrollView>
 

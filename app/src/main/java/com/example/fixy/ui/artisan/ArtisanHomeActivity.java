@@ -2,7 +2,9 @@ package com.example.fixy.ui.artisan;
 
 import android.app.TimePickerDialog;
 import android.content.Intent;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -11,17 +13,26 @@ import androidx.core.content.ContextCompat;
 import com.example.fixy.R;
 import com.example.fixy.dao.MetierDao;
 import com.example.fixy.model.Artisan;
+import com.example.fixy.model.DemandeInfo;
 import com.example.fixy.model.User;
 import com.example.fixy.service.ArtisanService;
+import com.example.fixy.service.DemandeService;
 import com.example.fixy.ui.BaseHomeActivity;
+import com.example.fixy.util.DistanceUtils;
+import com.example.fixy.util.EtatUi;
+import com.example.fixy.util.TexteUtils;
+import com.example.fixy.util.UrgenceUi;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import java.util.List;
 import java.util.Locale;
 
 public class ArtisanHomeActivity extends BaseHomeActivity {
 
     private ArtisanService service;
-    private TextView tvStatutMsg, tvMetier;
+    private DemandeService demandeService;
+    private TextView tvStatutMsg, tvMetier, tvNoDemandes;
+    private LinearLayout containerDemandes;
 
     @Override protected String roleAttendu() { return User.ROLE_ARTISAN; }
     @Override protected int titreRole() { return R.string.home_artisan; }
@@ -30,11 +41,13 @@ public class ArtisanHomeActivity extends BaseHomeActivity {
     @Override
     protected void onAccueilPret() {
         service = new ArtisanService(this);
+        demandeService = new DemandeService(this);
         tvStatutMsg = findViewById(R.id.tvStatutMsg);
         tvMetier = findViewById(R.id.tvMetier);
+        tvNoDemandes = findViewById(R.id.tvNoDemandes);
+        containerDemandes = findViewById(R.id.containerDemandes);
 
-        String nom = session.getNom() == null ? "" : session.getNom().trim();
-        ((TextView) findViewById(R.id.tvInitiales)).setText(initiales(nom));
+        ((TextView) findViewById(R.id.tvInitiales)).setText(TexteUtils.initiales(session.getNom()));
 
         // A2 : changement de statut
         findViewById(R.id.btnWorking).setOnClickListener(
@@ -61,7 +74,7 @@ public class ArtisanHomeActivity extends BaseHomeActivity {
         rafraichir();
     }
 
-    // Au retour depuis « Mon profil », on relit la base
+    // Au retour d'un autre écran, on relit la base
     @Override
     protected void onResume() {
         super.onResume();
@@ -84,7 +97,6 @@ public class ArtisanHomeActivity extends BaseHomeActivity {
         }
     }
 
-    // Relit le profil et met à jour le métier et le message de statut
     private void rafraichir() {
         Artisan a = service.getProfil(session.getUserId());
         if (a == null) return;
@@ -111,15 +123,60 @@ public class ArtisanHomeActivity extends BaseHomeActivity {
         }
         tvStatutMsg.setText(message);
         tvStatutMsg.setTextColor(ContextCompat.getColor(this, couleur));
+
+        afficherDemandes();
     }
 
-    // "Karim Mansour" -> "KM"
-    private String initiales(String nom) {
-        if (nom.isEmpty()) return "?";
-        String[] mots = nom.split("\\s+");
-        String ini = mots[0].substring(0, 1);
-        if (mots.length > 1) ini += mots[1].substring(0, 1);
-        return ini.toUpperCase();
+    // ---------- A4 : demandes reçues ----------
+    private void afficherDemandes() {
+        containerDemandes.removeAllViews();
+        List<DemandeInfo> liste = demandeService.getDemandesArtisan(session.getUserId());
+
+        if (liste.isEmpty()) {
+            tvNoDemandes.setText(demandeService.profilArtisanComplet(session.getUserId())
+                    ? R.string.empty_nearby_requests : R.string.err_need_profile_requests);
+            tvNoDemandes.setVisibility(View.VISIBLE);
+            return;
+        }
+        tvNoDemandes.setVisibility(View.GONE);
+
+        for (DemandeInfo d : liste) {
+            View item = LayoutInflater.from(this)
+                    .inflate(R.layout.item_demande, containerDemandes, false);
+
+            ((TextView) item.findViewById(R.id.tvTitre)).setText(d.metier);
+
+            TextView tvUrgence = item.findViewById(R.id.tvUrgence);
+            tvUrgence.setText(UrgenceUi.libelle(this, d.urgence));
+            tvUrgence.setTextColor(ContextCompat.getColor(this, UrgenceUi.couleur(d.urgence)));
+
+            ((TextView) item.findViewById(R.id.tvDesc)).setText(d.description);
+
+            String meta = d.distanceKm >= 0
+                    ? DistanceUtils.formater(this, d.distanceKm)
+                    : getString(R.string.distance_unknown);
+            if (d.photoChemin != null) meta += " · " + getString(R.string.photo_attached);
+            if (d.date != null && d.date.length() >= 10) meta += " · " + d.date.substring(0, 10);
+            ((TextView) item.findViewById(R.id.tvMeta)).setText(meta);
+
+            TextView tvEtat = item.findViewById(R.id.tvEtat);
+            if (d.monDevisEtat != null) {
+                tvEtat.setText(getString(R.string.your_quote_status,
+                        EtatUi.devis(this, d.monDevisEtat)));
+                tvEtat.setTextColor(ContextCompat.getColor(this,
+                        EtatUi.couleurDevis(d.monDevisEtat)));
+            } else {
+                tvEtat.setText(R.string.request_to_handle);
+                tvEtat.setTextColor(ContextCompat.getColor(this, R.color.fx_primary));
+            }
+
+            final long demandeId = d.id;
+            item.setOnClickListener(v -> startActivity(
+                    new Intent(this, DemandeDetailArtisanActivity.class)
+                            .putExtra(DemandeDetailArtisanActivity.EXTRA_DEMANDE_ID, demandeId)));
+
+            containerDemandes.addView(item);
+        }
     }
 
     private void messageBientot() {
