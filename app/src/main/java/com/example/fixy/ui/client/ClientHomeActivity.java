@@ -28,6 +28,7 @@ public class ClientHomeActivity extends BaseHomeActivity {
         if (tous != null) {
             tous.setOnClickListener(v -> ouvrirListe(0, getString(R.string.all_artisans)));
         }
+
         View favoris = findViewById(R.id.btnFavoris);
         if (favoris != null) {
             favoris.setOnClickListener(v -> startActivity(
@@ -37,22 +38,26 @@ public class ClientHomeActivity extends BaseHomeActivity {
                                     getString(R.string.my_favorites))));
         }
 
-        // Pas encore branchés : Sprint 4 (demandes) et alertes
-
-        // C5 : nouvelle demande (la cloche sera branchée à la partie 2)
+        // C5 : nouvelle demande
         View nouvelle = findViewById(R.id.btnNewRequest);
         if (nouvelle != null) {
             nouvelle.setOnClickListener(v ->
                     startActivity(new Intent(this, NouvelleDemandeActivity.class)));
         }
-        View cloche = findViewById(R.id.btnBell);
-        if (cloche != null) cloche.setOnClickListener(x -> messageBientot());
 
         BottomNavigationView nav = findViewById(R.id.bottomNav);
         nav.setSelectedItemId(R.id.nav_home);
         nav.setOnItemSelectedListener(item -> {
-            if (item.getItemId() != R.id.nav_home) messageBientot();
-            return item.getItemId() == R.id.nav_home;
+            int id = item.getItemId();
+            if (id == R.id.nav_requests) {
+                startActivity(new Intent(this, MesDemandesActivity.class));
+                return false;                      // l'onglet reste sur « Accueil »
+            }
+            if (id == R.id.nav_profile) {
+                messageBientot();
+                return false;
+            }
+            return true;
         });
     }
 

@@ -48,7 +48,11 @@
 
         <activity android:name=".ui.admin.AdminHomeActivity" android:exported="false" />
         <activity android:name=".ui.admin.AdminListeActivity" android:exported="false" />
-
+        <activity android:name=".ui.AlertesActivity" android:exported="false" />
+        <activity android:name=".ui.client.MesDemandesActivity" android:exported="false" />
+        <activity android:name=".ui.client.DemandeClientActivity" android:exported="false" />
+        <activity android:name=".ui.artisan.MissionsArtisanActivity" android:exported="false" />
+        <activity android:name=".ui.artisan.MissionArtisanActivity" android:exported="false" />
     </application>
 
 </manifest>

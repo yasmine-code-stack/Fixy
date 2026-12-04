@@ -31,4 +31,16 @@ public class EtatUi {
             default:            return c.getString(R.string.request_state_sent);
         }
     }
+
+    public static int couleurDemande(String etat) {
+        if (etat == null) return R.color.fx_text_secondary;
+        switch (etat) {
+            case "DEVIS_RECUS": return R.color.fx_primary;
+            case "ACCEPTEE":
+            case "TERMINEE":    return R.color.fx_success;
+            case "EN_COURS":    return R.color.fx_warning;
+            case "ANNULEE":     return R.color.fx_danger;
+            default:            return R.color.fx_text_secondary;
+        }
+    }
 }

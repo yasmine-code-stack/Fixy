@@ -191,4 +191,68 @@
     <string name="request_state_cancelled">Annulée</string>
     <string name="alert_new_request">Nouvelle demande de %1$s (urgence : %2$s)</string>
     <string name="alert_new_quote">%1$s vous a envoyé un devis de %2$s DT</string>
+    <!-- Alertes -->
+    <string name="alerts_title">Alertes</string>
+    <string name="alerts_desc">Les plus urgentes apparaissent en premier.</string>
+    <string name="alerts_empty">Aucune alerte pour le moment.</string>
+    <string name="level_urgent">🔴 Urgent</string>
+    <string name="level_important">🟠 Important</string>
+    <string name="level_info">🔵 Information</string>
+
+    <!-- Mes demandes et devis -->
+    <string name="my_requests_title">Mes demandes</string>
+    <string name="my_requests_desc">Suivez l’état de chacune de vos demandes.</string>
+    <string name="my_requests_empty">Vous n’avez encore envoyé aucune demande.</string>
+    <string name="requests_quotes_count">%1$d devis</string>
+    <string name="section_quotes">Devis reçus</string>
+    <string name="sort_label">Trier par :</string>
+    <string name="sort_price">Prix</string>
+    <string name="sort_rating">Note</string>
+    <string name="sort_distance">Distance</string>
+    <string name="no_quotes">Aucun devis reçu pour le moment. Les artisans du métier ont été alertés.</string>
+    <string name="btn_choose_quote">Choisir ce devis</string>
+    <string name="btn_confirm">Confirmer</string>
+    <string name="quote_card_price">%1$s DT</string>
+    <string name="quote_card_info">Durée : %1$s h · Date possible : %2$s</string>
+    <string name="dialog_choose_quote">Choisir le devis de %1$s ?</string>
+    <string name="dialog_choose_msg">Les autres artisans seront informés.</string>
+    <string name="msg_quote_chosen">Devis accepté, l’artisan a été prévenu</string>
+    <string name="err_choose_closed">Cette demande n’accepte plus de choix</string>
+
+    <!-- Suivi et facture -->
+    <string name="section_follow">Suivi de l’intervention</string>
+    <string name="follow_artisan">Artisan : %1$s</string>
+    <string name="follow_waiting">En attente du démarrage par l’artisan.</string>
+    <string name="follow_step">Étape actuelle : %1$s</string>
+    <string name="step_not_started">Pas encore démarrée</string>
+    <string name="step_en_route">En route</string>
+    <string name="step_sur_place">Sur place</string>
+    <string name="step_en_cours">En cours</string>
+    <string name="step_terminee">Terminée</string>
+    <string name="section_invoice">Facture</string>
+    <string name="invoice_number">Facture n° %1$s</string>
+    <string name="invoice_amount">Montant : %1$s DT</string>
+    <string name="invoice_date">Date : %1$s</string>
+
+    <!-- Missions de l'artisan -->
+    <string name="missions_title">Mes missions</string>
+    <string name="missions_desc">Faites avancer vos interventions étape par étape.</string>
+    <string name="missions_empty">Aucune mission pour le moment. Elles apparaissent quand un client accepte votre devis.</string>
+    <string name="mission_title">Mission</string>
+    <string name="mission_quote">Devis accepté : %1$s DT</string>
+    <string name="btn_step_start">🚗 Je suis en route</string>
+    <string name="btn_step_onsite">📍 Je suis sur place</string>
+    <string name="btn_step_work">🔧 Commencer les travaux</string>
+    <string name="btn_step_done">✅ Terminer l’intervention</string>
+    <string name="msg_step_updated">Étape mise à jour</string>
+    <string name="msg_mission_done">Intervention terminée, facture générée</string>
+    <string name="err_mission_busy">Vous avez déjà une intervention en cours. Terminez-la avant d’en démarrer une autre.</string>
+
+    <!-- Messages des alertes -->
+    <string name="alert_quote_accepted">Votre devis de %1$s DT a été accepté. La mission peut commencer.</string>
+    <string name="alert_quote_refused">Le client a choisi un autre artisan pour sa demande de %1$s.</string>
+    <string name="alert_step_enroute">%1$s est en route vers vous.</string>
+    <string name="alert_step_onsite">%1$s est arrivé sur place.</string>
+    <string name="alert_step_working">%1$s a commencé l’intervention.</string>
+    <string name="alert_step_done">Intervention terminée : votre facture de %1$s DT est disponible.</string>
 </resources>

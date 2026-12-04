@@ -56,9 +56,6 @@ public class ArtisanHomeActivity extends BaseHomeActivity {
                 v -> appliquer(Artisan.STATUT_HORS_LIGNE, null));
         findViewById(R.id.btnPause).setOnClickListener(v -> choisirHeureRetour());
 
-        View bell = findViewById(R.id.btnBell);
-        if (bell != null) bell.setOnClickListener(v -> messageBientot());
-
         BottomNavigationView nav = findViewById(R.id.bottomNav);
         nav.setSelectedItemId(R.id.nav_requests);
         nav.setOnItemSelectedListener(item -> {
@@ -67,8 +64,11 @@ public class ArtisanHomeActivity extends BaseHomeActivity {
                 startActivity(new Intent(this, ProfilArtisanActivity.class));
                 return false;                      // l'onglet reste sur « Demandes »
             }
-            if (id != R.id.nav_requests) messageBientot();
-            return id == R.id.nav_requests;
+            if (id == R.id.nav_missions) {
+                startActivity(new Intent(this, MissionsArtisanActivity.class));
+                return false;
+            }
+            return true;
         });
 
         rafraichir();

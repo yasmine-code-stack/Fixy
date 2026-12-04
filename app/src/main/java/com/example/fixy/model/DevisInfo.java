@@ -7,6 +7,9 @@ public class DevisInfo {
     public String artisanNom;
     public double artisanScore;
     public boolean artisanVerifie;
+    public double artisanLat;
+    public double artisanLon;
+    public boolean artisanPosition;
     public double prix;
     public String duree;            // en heures
     public String datePropose;
