@@ -26,7 +26,7 @@ import com.example.fixy.util.TexteUtils;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
-
+import com.example.fixy.ui.AvisListeActivity;
 public class ProfilArtisanClientActivity extends AppCompatActivity {
 
     public static final String EXTRA_ARTISAN_ID = "artisan_id";
@@ -92,6 +92,9 @@ public class ProfilArtisanClientActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         // Branché au Sprint 4 (demandes et devis)
+        findViewById(R.id.btnReviews).setOnClickListener(v -> startActivity(
+                new Intent(this, AvisListeActivity.class)
+                        .putExtra(AvisListeActivity.EXTRA_ARTISAN_ID, artisanId)));
         // « Demander un devis » ouvre une nouvelle demande, avec le métier de cet artisan
         final String metierNom = a.metier;
         findViewById(R.id.btnRequest).setOnClickListener(v ->

@@ -53,6 +53,9 @@
         <activity android:name=".ui.client.DemandeClientActivity" android:exported="false" />
         <activity android:name=".ui.artisan.MissionsArtisanActivity" android:exported="false" />
         <activity android:name=".ui.artisan.MissionArtisanActivity" android:exported="false" />
+        <activity android:name=".ui.AvisListeActivity" android:exported="false" />
+        <activity android:name=".ui.ReclamationActivity" android:exported="false" />
+        <activity android:name=".ui.admin.ReclamationsAdminActivity" android:exported="false" />
     </application>
 
 </manifest>

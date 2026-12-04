@@ -255,4 +255,86 @@
     <string name="alert_step_onsite">%1$s est arrivé sur place.</string>
     <string name="alert_step_working">%1$s a commencé l’intervention.</string>
     <string name="alert_step_done">Intervention terminée : votre facture de %1$s DT est disponible.</string>
+    <!-- Avis et score -->
+    <string name="btn_rate">⭐ Noter l’artisan</string>
+    <string name="btn_send">Envoyer</string>
+    <string name="dialog_rate_title">Noter %1$s</string>
+    <string name="hint_review_comment">Votre commentaire (facultatif)</string>
+    <string name="msg_review_sent">Merci pour votre avis</string>
+    <string name="your_review">Votre avis : %1$s/5</string>
+    <string name="err_review_closed">Vous pouvez noter l’artisan seulement après la fin de l’intervention</string>
+    <string name="err_review_exists">Vous avez déjà noté cette mission</string>
+    <string name="err_review_note">Choisissez une note entre 1 et 5</string>
+    <string name="reviews_title">Avis et score</string>
+    <string name="reviews_summary">Score de fiabilité : %1$s · Moyenne : %2$s/5 (%3$d avis)</string>
+    <string name="reviews_summary_none">Score de fiabilité : %1$s · Aucun avis pour le moment</string>
+    <string name="reviews_empty">Aucun avis pour le moment.</string>
+    <string name="btn_see_reviews">Voir les avis</string>
+    <string name="btn_my_reviews">⭐ Mes avis et score</string>
+    <string name="review_by">Par %1$s · %2$s</string>
+    <string name="alert_new_review">%1$s vous a donné la note de %2$d/5.</string>
+
+    <!-- Réclamations -->
+    <string name="btn_claim">⚠ Faire une réclamation</string>
+    <string name="btn_see_claim">📄 Voir la réclamation</string>
+    <string name="claim_title">Réclamation</string>
+    <string name="dialog_claim_title">Nouvelle réclamation</string>
+    <string name="label_claim_type">Type de problème</string>
+    <string name="hint_claim_desc">Décrivez le problème</string>
+    <string name="hint_claim_solution">Solution souhaitée</string>
+    <string name="claim_section_client">Version du client</string>
+    <string name="claim_section_artisan">Version de l’artisan</string>
+    <string name="claim_section_quote">Devis accepté</string>
+    <string name="claim_section_decision">Décision</string>
+    <string name="claim_no_answer">L’artisan n’a pas encore répondu.</string>
+    <string name="claim_no_decision">Pas encore de décision.</string>
+    <string name="claim_label_solution">Solution souhaitée : %1$s</string>
+    <string name="btn_answer_claim">Répondre à la réclamation</string>
+    <string name="btn_decide">Prendre une décision</string>
+    <string name="btn_close_claim">Clôturer la réclamation</string>
+    <string name="dialog_answer_title">Votre version des faits</string>
+    <string name="hint_answer">Votre réponse et la correction proposée</string>
+    <string name="dialog_decide_title">Décision</string>
+    <string name="claim_state_sent">Envoyée</string>
+    <string name="claim_state_examining">En examen</string>
+    <string name="claim_state_answered">Répondue</string>
+    <string name="claim_state_decided">Décidée</string>
+    <string name="claim_state_closed">Clôturée</string>
+    <string name="admin_claims">Réclamations</string>
+    <string name="admin_claims_desc">Examinez, décidez puis clôturez.</string>
+    <string name="claims_empty">Aucune réclamation pour le moment.</string>
+    <string name="msg_claim_sent">Réclamation envoyée</string>
+    <string name="msg_claim_answered">Réponse envoyée</string>
+    <string name="msg_claim_decided">Décision enregistrée</string>
+    <string name="msg_claim_closed">Réclamation clôturée</string>
+    <string name="err_claim_desc">Décrivez le problème (au moins 10 caractères)</string>
+    <string name="err_claim_exists">Une réclamation existe déjà pour cette mission</string>
+    <string name="err_claim_no_mission">Réclamation impossible : la mission n’a pas commencé</string>
+    <string name="err_claim_state">Cette action n’est plus possible pour cette réclamation</string>
+    <string name="err_claim_answer">Écrivez votre réponse (au moins 5 caractères)</string>
+    <string name="err_choose_decision">Choisissez une décision</string>
+    <string name="alert_claim_new_artisan">Réclamation de %1$s concernant votre mission. Répondez-y rapidement.</string>
+    <string name="alert_claim_new_admin">Nouvelle réclamation de %1$s à examiner.</string>
+    <string name="alert_claim_examining">Votre réclamation est en cours d’examen par l’administrateur.</string>
+    <string name="alert_claim_answered_client">L’artisan a répondu à votre réclamation.</string>
+    <string name="alert_claim_answered_admin">L’artisan a répondu à une réclamation à examiner.</string>
+    <string name="alert_claim_decided">Décision sur la réclamation : %1$s.</string>
+    <string name="alert_claim_closed">La réclamation est clôturée.</string>
+
+    <string-array name="claim_types">
+        <item>Retard</item>
+        <item>Travail non conforme</item>
+        <item>Prix différent du devis</item>
+        <item>Comportement</item>
+        <item>Autre</item>
+    </string-array>
+
+    <string-array name="claim_decisions">
+        <item>Non justifiée</item>
+        <item>Solution à l’amiable</item>
+        <item>Avertissement</item>
+        <item>Baisse du score</item>
+        <item>Retrait du badge « Vérifié »</item>
+        <item>Suspension du compte</item>
+    </string-array>
 </resources>

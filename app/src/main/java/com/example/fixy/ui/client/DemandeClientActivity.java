@@ -1,10 +1,14 @@
 package com.example.fixy.ui.client;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RatingBar;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -13,13 +17,18 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.fixy.R;
+import com.example.fixy.model.AvisInfo;
 import com.example.fixy.model.Demande;
 import com.example.fixy.model.DemandeInfo;
 import com.example.fixy.model.DevisInfo;
+import com.example.fixy.model.ReclamationInfo;
 import com.example.fixy.model.SuiviInfo;
 import com.example.fixy.model.User;
+import com.example.fixy.service.ConfianceService;
 import com.example.fixy.service.SuiviService;
+import com.example.fixy.ui.ConfianceMessages;
 import com.example.fixy.ui.Navigation;
+import com.example.fixy.ui.ReclamationActivity;
 import com.example.fixy.util.DistanceUtils;
 import com.example.fixy.util.EtapeUi;
 import com.example.fixy.util.EtatUi;
@@ -27,6 +36,7 @@ import com.example.fixy.util.ImageUtils;
 import com.example.fixy.util.SessionManager;
 import com.example.fixy.util.TexteUtils;
 import com.example.fixy.util.UrgenceUi;
+import com.google.android.material.textfield.TextInputEditText;
 
 import java.io.File;
 import java.util.List;
@@ -37,11 +47,14 @@ public class DemandeClientActivity extends AppCompatActivity {
     public static final String EXTRA_DEMANDE_ID = "demande_id";
 
     private SuiviService service;
+    private ConfianceService confiance;
     private SessionManager session;
     private DemandeInfo demande;
+    private SuiviInfo suiviCourant;
     private long demandeId;
     private int tri = SuiviService.TRI_PRIX;
     private LinearLayout containerDevis;
+    private boolean pret = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +67,7 @@ public class DemandeClientActivity extends AppCompatActivity {
         }
 
         service = new SuiviService(this);
+        confiance = new ConfianceService(this);
         demandeId = getIntent().getLongExtra(EXTRA_DEMANDE_ID, 0);
         demande = service.getDemandeClient(session.getUserId(), demandeId);
         if (demande == null) {
@@ -86,7 +100,21 @@ public class DemandeClientActivity extends AppCompatActivity {
         findViewById(R.id.btnSortRating).setOnClickListener(v -> changerTri(SuiviService.TRI_NOTE));
         findViewById(R.id.btnSortDistance).setOnClickListener(v -> changerTri(SuiviService.TRI_DISTANCE));
 
+        findViewById(R.id.btnRate).setOnClickListener(v -> {
+            if (suiviCourant != null) dialogAvis(suiviCourant);
+        });
+        findViewById(R.id.btnClaim).setOnClickListener(v -> dialogReclamation());
+        findViewById(R.id.btnSeeClaim).setOnClickListener(v -> ouvrirReclamation());
+
+        pret = true;
         afficher();
+    }
+
+    // On relit la base au retour (par exemple depuis l'écran de la réclamation)
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pret) afficher();
     }
 
     private void changerTri(int nouveau) {
@@ -115,9 +143,19 @@ public class DemandeClientActivity extends AppCompatActivity {
         if (ouverte) afficherDevis();
 
         SuiviInfo suivi = (ouverte || annulee) ? null : service.getSuivi(demandeId);
+        suiviCourant = suivi;
         findViewById(R.id.layoutSuivi).setVisibility(suivi != null ? View.VISIBLE : View.GONE);
         findViewById(R.id.layoutFacture).setVisibility(View.GONE);
         if (suivi != null) afficherSuivi(suivi);
+
+        // Avis et réclamation : seulement quand la mission a réellement démarré
+        View post = findViewById(R.id.layoutPost);
+        if (suivi != null && suivi.interventionId > 0) {
+            post.setVisibility(View.VISIBLE);
+            majAvisEtReclamation(suivi);
+        } else {
+            post.setVisibility(View.GONE);
+        }
     }
 
     // ---------- C8 : comparaison des devis ----------
@@ -207,5 +245,92 @@ public class DemandeClientActivity extends AppCompatActivity {
                     s.factureDate != null && s.factureDate.length() >= 10
                             ? s.factureDate.substring(0, 10) : s.factureDate));
         }
+    }
+
+    // ---------- C13 : avis, C14 / C15 : réclamation ----------
+    private void majAvisEtReclamation(SuiviInfo s) {
+        TextView tvAvis = findViewById(R.id.tvAvisInfo);
+        View btnRate = findViewById(R.id.btnRate);
+
+        AvisInfo avis = confiance.getAvis(demandeId);
+        if (avis != null) {
+            tvAvis.setVisibility(View.VISIBLE);
+            tvAvis.setText(getString(R.string.your_review, String.valueOf(avis.note)));
+            btnRate.setVisibility(View.GONE);
+        } else {
+            tvAvis.setVisibility(View.GONE);
+            // On ne peut noter qu'une fois l'intervention terminée
+            btnRate.setVisibility("TERMINEE".equals(s.etape) ? View.VISIBLE : View.GONE);
+        }
+
+        ReclamationInfo rec = confiance.getReclamationDemande(
+                session.getUserId(), session.getRole(), demandeId);
+        findViewById(R.id.btnClaim).setVisibility(rec == null ? View.VISIBLE : View.GONE);
+        findViewById(R.id.btnSeeClaim).setVisibility(rec != null ? View.VISIBLE : View.GONE);
+    }
+
+    private void dialogAvis(SuiviInfo s) {
+        View vue = getLayoutInflater().inflate(R.layout.dialog_avis, null);
+        RatingBar barre = vue.findViewById(R.id.ratingBar);
+        TextInputEditText etComment = vue.findViewById(R.id.etComment);
+
+        new AlertDialog.Builder(this)
+                .setTitle(getString(R.string.dialog_rate_title, s.artisanNom))
+                .setView(vue)
+                .setPositiveButton(R.string.btn_send, (d, w) -> {
+                    int r = confiance.noter(session.getUserId(), demandeId,
+                            Math.round(barre.getRating()),
+                            String.valueOf(etComment.getText()));
+                    if (r == ConfianceService.OK) {
+                        Toast.makeText(this, R.string.msg_review_sent, Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, ConfianceMessages.get(this, r),
+                                Toast.LENGTH_LONG).show();
+                    }
+                    afficher();
+                })
+                .setNegativeButton(R.string.btn_cancel, null)
+                .show();
+    }
+
+    private void dialogReclamation() {
+        View vue = getLayoutInflater().inflate(R.layout.dialog_reclamation, null);
+        Spinner spType = vue.findViewById(R.id.spType);
+        spType.setAdapter(ArrayAdapter.createFromResource(this, R.array.claim_types,
+                android.R.layout.simple_spinner_dropdown_item));
+        TextInputEditText etDesc = vue.findViewById(R.id.etDesc);
+        TextInputEditText etSolution = vue.findViewById(R.id.etSolution);
+
+        AlertDialog d = new AlertDialog.Builder(this)
+                .setTitle(R.string.dialog_claim_title)
+                .setView(vue)
+                .setPositiveButton(R.string.btn_send, null)
+                .setNegativeButton(R.string.btn_cancel, null)
+                .create();
+        d.show();
+
+        // Le dialogue reste ouvert en cas d'erreur : le texte saisi n'est pas perdu
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            int r = confiance.creerReclamation(session.getUserId(), demandeId,
+                    spType.getSelectedItemPosition(),
+                    String.valueOf(etDesc.getText()),
+                    String.valueOf(etSolution.getText()));
+            if (r == ConfianceService.OK) {
+                d.dismiss();
+                Toast.makeText(this, R.string.msg_claim_sent, Toast.LENGTH_SHORT).show();
+                afficher();
+            } else {
+                Toast.makeText(this, ConfianceMessages.get(this, r), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    // C15 : suivre sa réclamation
+    private void ouvrirReclamation() {
+        ReclamationInfo rec = confiance.getReclamationDemande(
+                session.getUserId(), session.getRole(), demandeId);
+        if (rec == null) return;
+        startActivity(new Intent(this, ReclamationActivity.class)
+                .putExtra(ReclamationActivity.EXTRA_RECLAMATION_ID, rec.id));
     }
 }

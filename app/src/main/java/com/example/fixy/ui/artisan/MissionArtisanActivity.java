@@ -1,5 +1,6 @@
 package com.example.fixy.ui.artisan;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -11,10 +12,13 @@ import androidx.core.content.ContextCompat;
 
 import com.example.fixy.R;
 import com.example.fixy.model.DemandeInfo;
+import com.example.fixy.model.ReclamationInfo;
 import com.example.fixy.model.SuiviInfo;
 import com.example.fixy.model.User;
+import com.example.fixy.service.ConfianceService;
 import com.example.fixy.service.SuiviService;
 import com.example.fixy.ui.Navigation;
+import com.example.fixy.ui.ReclamationActivity;
 import com.example.fixy.util.EtapeUi;
 import com.example.fixy.util.ImageUtils;
 import com.example.fixy.util.SessionManager;
@@ -30,9 +34,11 @@ public class MissionArtisanActivity extends AppCompatActivity {
     public static final String EXTRA_DEMANDE_ID = "demande_id";
 
     private SuiviService service;
+    private ConfianceService confiance;
     private SessionManager session;
     private long demandeId;
     private MaterialButton btnStep;
+    private boolean pret = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +51,7 @@ public class MissionArtisanActivity extends AppCompatActivity {
         }
 
         service = new SuiviService(this);
+        confiance = new ConfianceService(this);
         demandeId = getIntent().getLongExtra(EXTRA_DEMANDE_ID, 0);
         DemandeInfo d = service.getMissionArtisan(session.getUserId(), demandeId);
         if (d == null) {
@@ -75,8 +82,16 @@ public class MissionArtisanActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         btnStep.setOnClickListener(v -> avancer());
+        findViewById(R.id.btnClaim).setOnClickListener(v -> ouvrirReclamation());
 
+        pret = true;
         afficher();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pret) afficher();
     }
 
     private void afficher() {
@@ -115,6 +130,11 @@ public class MissionArtisanActivity extends AppCompatActivity {
         } else {
             facture.setVisibility(View.GONE);
         }
+
+        // Une réclamation du client sur cette mission ?
+        ReclamationInfo rec = confiance.getReclamationDemande(
+                session.getUserId(), session.getRole(), demandeId);
+        findViewById(R.id.btnClaim).setVisibility(rec != null ? View.VISIBLE : View.GONE);
     }
 
     private void avancer() {
@@ -132,5 +152,13 @@ public class MissionArtisanActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.err_inconnue, Toast.LENGTH_LONG).show();
         }
         afficher();
+    }
+
+    private void ouvrirReclamation() {
+        ReclamationInfo rec = confiance.getReclamationDemande(
+                session.getUserId(), session.getRole(), demandeId);
+        if (rec == null) return;
+        startActivity(new Intent(this, ReclamationActivity.class)
+                .putExtra(ReclamationActivity.EXTRA_RECLAMATION_ID, rec.id));
     }
 }

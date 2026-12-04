@@ -30,10 +30,13 @@ import com.example.fixy.util.SessionManager;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.List;
+import android.content.Intent;
+import com.example.fixy.ui.AvisListeActivity;
 
 public class ProfilArtisanActivity extends AppCompatActivity {
 
     private ArtisanService service;
+
     private SessionManager session;
     private LocationHelper locationHelper;
     private long artisanId;
@@ -96,7 +99,9 @@ public class ProfilArtisanActivity extends AppCompatActivity {
         findViewById(R.id.btnSave).setOnClickListener(v -> enregistrer());
         findViewById(R.id.btnAddPhoto).setOnClickListener(v -> choisirPhoto.launch("image/*"));
         findViewById(R.id.btnLocate).setOnClickListener(v -> localiser());
-
+        findViewById(R.id.btnAvis).setOnClickListener(v -> startActivity(
+                new Intent(this, AvisListeActivity.class)
+                        .putExtra(AvisListeActivity.EXTRA_ARTISAN_ID, artisanId)));
         afficherPhotos();
     }
 
