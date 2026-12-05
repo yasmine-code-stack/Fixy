@@ -121,7 +121,42 @@ public class DemandeClientActivity extends AppCompatActivity {
         tri = nouveau;
         afficherDevis();
     }
+    // ---------- C10 : réservation d'un créneau (règles 4 et 5) ----------
+    private void majReservation(SuiviInfo suivi) {
+        View carte = findViewById(R.id.layoutReservation);
+        boolean avantDemarrage = suivi != null && suivi.etape == null
+                && Demande.ETAT_ACCEPTEE.equals(demande.etat);
+        if (!avantDemarrage) {
+            carte.setVisibility(View.GONE);
+            return;
+        }
+        carte.setVisibility(View.VISIBLE);
 
+        TextView tv = findViewById(R.id.tvReservation);
+        android.widget.Button btn = findViewById(R.id.btnReserve);
+
+        // Règle 5 : pour une urgence, le calendrier est ignoré
+        if (Demande.URGENCE_CRITIQUE.equals(demande.urgence)) {
+            tv.setText(R.string.reservation_urgent);
+            btn.setVisibility(View.GONE);
+            return;
+        }
+
+        com.example.fixy.model.CreneauInfo rdv =
+                new com.example.fixy.service.CalendrierService(this).getReservation(demandeId);
+        if (rdv != null) {
+            tv.setText(getString(R.string.reservation_done, rdv.date, rdv.heureDebut, rdv.heureFin));
+            btn.setVisibility(View.GONE);
+        } else {
+            tv.setText(R.string.reservation_none);
+            btn.setVisibility(View.VISIBLE);
+            btn.setOnClickListener(v -> startActivity(
+                    new Intent(this, ReservationActivity.class)
+                            .putExtra(ReservationActivity.EXTRA_DEMANDE_ID, demandeId)
+                            .putExtra(ReservationActivity.EXTRA_ARTISAN_ID, suivi.artisanId)
+                            .putExtra(ReservationActivity.EXTRA_ARTISAN_NOM, suivi.artisanNom)));
+        }
+    }
     // Relit la base et met à jour tout ce qui peut changer
     private void afficher() {
         DemandeInfo maj = service.getDemandeClient(session.getUserId(), demandeId);
@@ -156,6 +191,21 @@ public class DemandeClientActivity extends AppCompatActivity {
         } else {
             post.setVisibility(View.GONE);
         }
+        majReservation(suivi);
+        // C18 : discuter avec l'artisan dont le devis a été retenu
+        View chat = findViewById(R.id.btnChat);
+        if (suivi != null && suivi.artisanUserId > 0) {
+            chat.setVisibility(View.VISIBLE);
+            final long autreId = suivi.artisanUserId;
+            final String autreNom = suivi.artisanNom;
+            chat.setOnClickListener(v -> startActivity(
+                    new Intent(this, com.example.fixy.ui.ChatActivity.class)
+                            .putExtra(com.example.fixy.ui.ChatActivity.EXTRA_AUTRE_ID, autreId)
+                            .putExtra(com.example.fixy.ui.ChatActivity.EXTRA_AUTRE_NOM, autreNom)));
+        } else {
+            chat.setVisibility(View.GONE);
+        }
+
     }
 
     // ---------- C8 : comparaison des devis ----------

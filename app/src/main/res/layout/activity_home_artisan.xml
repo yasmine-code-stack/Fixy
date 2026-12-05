@@ -88,6 +88,76 @@
                     android:src="@drawable/ic_logout"
                     app:tint="@color/fx_text" />
             </LinearLayout>
+            <!-- SOS reçu (visible seulement quand un SOS attend une réponse) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSos"
+                style="@style/Widget.Fixy.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                app:strokeColor="@color/fx_danger"
+                app:strokeWidth="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sos_card_title"
+                        android:textColor="@color/fx_danger"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvSosDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textColor="@color/fx_text" />
+
+                    <TextView
+                        android:id="@+id/tvSosTimer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/fx_danger"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSosAccept"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:text="@string/btn_sos_accept"
+                            app:cornerRadius="12dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSosRefuse"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:text="@string/btn_sos_refuse"
+                            android:textColor="@color/fx_danger"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/fx_danger" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Carte statut -->
             <com.google.android.material.card.MaterialCardView
@@ -196,6 +266,7 @@
                             android:layout_marginTop="4dp"
                             android:text="@string/stat_revenue_value"
                             android:textColor="@color/fx_text"
+                            android:id="@+id/tvNbInterventions"
                             android:textSize="22sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -227,11 +298,32 @@
                             android:layout_marginTop="4dp"
                             android:text="@string/stat_interventions_value"
                             android:textColor="@color/fx_text"
+                            android:id="@+id/tvNbInterventions"
                             android:textSize="22sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCalendrier"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/btn_calendar"
+                android:textColor="@color/fx_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/fx_stroke" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHistorique"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_history"
+                android:textColor="@color/fx_text"
+                app:cornerRadius="12dp"
+                app:strokeColor="@color/fx_stroke" />
 
             <TextView
                 android:layout_width="wrap_content"

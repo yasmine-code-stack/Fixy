@@ -87,6 +87,16 @@
                 android:text="@string/btn_new_request"
                 android:textSize="16sp"
                 app:cornerRadius="14dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSos"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/fx_danger"
+                android:text="@string/btn_sos"
+                android:textColor="@color/fx_on_primary"
+                android:textSize="16sp"
+                app:cornerRadius="14dp" />
 
             <TextView
                 android:layout_width="wrap_content"

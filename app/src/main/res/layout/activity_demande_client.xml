@@ -246,6 +246,51 @@
                     android:layout_marginTop="2dp"
                     android:textColor="@color/fx_text_secondary" />
             </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnChat"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/btn_chat"
+            android:textColor="@color/fx_text"
+            android:visibility="gone"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/fx_stroke" />
+        <!-- Réservation d'un créneau -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/layoutReservation"
+            style="@style/Widget.Fixy.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvReservation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/fx_text" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReserve"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/btn_reserve_slot"
+                    android:textColor="@color/fx_text"
+                    app:cornerRadius="12dp"
+                    app:strokeColor="@color/fx_stroke" />
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <!-- Avis et réclamation -->
         <com.google.android.material.card.MaterialCardView

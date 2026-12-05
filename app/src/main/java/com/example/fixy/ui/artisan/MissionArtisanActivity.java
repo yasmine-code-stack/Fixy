@@ -83,6 +83,13 @@ public class MissionArtisanActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         btnStep.setOnClickListener(v -> avancer());
         findViewById(R.id.btnClaim).setOnClickListener(v -> ouvrirReclamation());
+        // A12 : discuter avec le client
+        final long clientUserId = d.clientUserId;
+        final String clientNom = d.clientNom;
+        findViewById(R.id.btnChat).setOnClickListener(v -> startActivity(
+                new Intent(this, com.example.fixy.ui.ChatActivity.class)
+                        .putExtra(com.example.fixy.ui.ChatActivity.EXTRA_AUTRE_ID, clientUserId)
+                        .putExtra(com.example.fixy.ui.ChatActivity.EXTRA_AUTRE_NOM, clientNom)));
 
         pret = true;
         afficher();

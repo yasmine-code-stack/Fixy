@@ -84,8 +84,7 @@ public class DemandeDao {
     public List<DemandeInfo> listerPourArtisan(long artisanId, long metierId) {
         String sql = COLONNES + MON_DEVIS + JOINTURES
                 + "WHERE d.metier_id = ? AND cu.actif = 1 "
-                + "AND (d.etat IN ('ENVOYEE','DEVIS_RECUS') "
-                + "OR EXISTS (SELECT 1 FROM devis v2 WHERE v2.demande_id = d.id AND v2.artisan_id = ?)) "
+                + "AND ((d.etat IN ('ENVOYEE','DEVIS_RECUS') AND NOT EXISTS (SELECT 1 FROM sos_envoi sx WHERE sx.demande_id = d.id)) "                + "OR EXISTS (SELECT 1 FROM devis v2 WHERE v2.demande_id = d.id AND v2.artisan_id = ?)) "
                 + "ORDER BY CASE d.urgence WHEN 'CRITIQUE' THEN 0 WHEN 'MOYENNE' THEN 1 ELSE 2 END, "
                 + "d.date_creation DESC";
 

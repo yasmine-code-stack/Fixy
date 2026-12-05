@@ -44,6 +44,11 @@ public class ClientHomeActivity extends BaseHomeActivity {
             nouvelle.setOnClickListener(v ->
                     startActivity(new Intent(this, NouvelleDemandeActivity.class)));
         }
+        // C7 : SOS
+        View sos = findViewById(R.id.btnSos);
+        if (sos != null) {
+            sos.setOnClickListener(v -> startActivity(new Intent(this, SosActivity.class)));
+        }
 
         BottomNavigationView nav = findViewById(R.id.bottomNav);
         nav.setSelectedItemId(R.id.nav_home);
@@ -54,8 +59,8 @@ public class ClientHomeActivity extends BaseHomeActivity {
                 return false;                      // l'onglet reste sur « Accueil »
             }
             if (id == R.id.nav_profile) {
-                messageBientot();
-                return false;
+                startActivity(new Intent(this, com.example.fixy.ui.HistoriqueMenuActivity.class));
+                return false;                      // l'onglet reste sur « Accueil »
             }
             return true;
         });

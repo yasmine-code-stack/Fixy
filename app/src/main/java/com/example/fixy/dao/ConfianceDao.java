@@ -398,4 +398,22 @@ public class ConfianceDao {
         r.prix = c.getDouble(16);
         return r;
     }
+    // C17 / A11 : historique des réclamations d'un client ou d'un artisan
+    public List<ReclamationInfo> listerParClient(long clientUserId) {
+        return listerPar("cu.id", clientUserId);
+    }
+
+    public List<ReclamationInfo> listerParArtisan(long artisanUserId) {
+        return listerPar("au.id", artisanUserId);
+    }
+
+    private List<ReclamationInfo> listerPar(String colonne, long userId) {
+        List<ReclamationInfo> liste = new ArrayList<>();
+        try (Cursor c = helper.getReadableDatabase().rawQuery(
+                SELECT_RECLAMATION + "WHERE " + colonne + " = ? ORDER BY r.id DESC",
+                new String[]{s(userId)})) {
+            while (c.moveToNext()) liste.add(versReclamation(c));
+        }
+        return liste;
+    }
 }

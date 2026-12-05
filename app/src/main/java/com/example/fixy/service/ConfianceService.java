@@ -194,4 +194,10 @@ public class ConfianceService {
             return ERR_INCONNUE;
         }
     }
+    // C17 / A11 : historique des réclamations selon le rôle
+    public List<ReclamationInfo> getHistoriqueReclamations(long userId, String role) {
+        if (User.ROLE_CLIENT.equals(role)) return dao.listerParClient(userId);
+        if (User.ROLE_ARTISAN.equals(role)) return dao.listerParArtisan(userId);
+        return estAdmin(role) ? dao.listerToutes() : new ArrayList<>();
+    }
 }

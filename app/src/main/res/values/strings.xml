@@ -337,4 +337,144 @@
         <item>Retrait du badge « Vérifié »</item>
         <item>Suspension du compte</item>
     </string-array>
+    <!-- Calendrier -->
+    <string name="calendar_title">Mon calendrier</string>
+    <string name="calendar_desc">Définissez vos jours et heures de travail. Les rendez-vous réservés apparaissent ici.</string>
+    <string name="calendar_empty">Aucun créneau pour le moment. Ajoutez vos disponibilités.</string>
+    <string name="btn_calendar">📅 Mon calendrier</string>
+    <string name="btn_add_slots">+ Créneaux</string>
+    <string name="btn_add_leave">🏖 Congé</string>
+    <string name="dialog_slots_title">Créneaux du %1$s</string>
+    <string name="label_from">De</string>
+    <string name="label_to">À</string>
+    <string name="slot_free">Libre</string>
+    <string name="slot_booked">Réservé</string>
+    <string name="slot_leave">Congé</string>
+    <string name="slot_leave_day">Congé toute la journée</string>
+    <string name="slot_booked_by">%1$s · %2$s</string>
+    <string name="msg_slots_added">Créneaux ajoutés</string>
+    <string name="msg_leave_added">Congé enregistré</string>
+    <string name="err_cal_date">Choisissez une date</string>
+    <string name="err_cal_past">Choisissez une date à partir d’aujourd’hui</string>
+    <string name="err_cal_hours">L’heure de fin doit être après l’heure de début</string>
+    <string name="err_cal_leave_day">Cette journée est un jour de congé</string>
+    <string name="err_cal_exists">Ces créneaux existent déjà</string>
+    <string name="err_cal_booked_day">Impossible : un rendez-vous est déjà réservé ce jour-là</string>
+
+    <!-- Réservation -->
+    <string name="reservation_title">Choisir un créneau</string>
+    <string name="reservation_desc">Créneaux libres de %1$s</string>
+    <string name="reservation_empty">Aucun créneau libre pour le moment.</string>
+    <string name="reservation_none">Aucun rendez-vous réservé. Choisissez un créneau dans le calendrier de l’artisan.</string>
+    <string name="reservation_done">📅 Rendez-vous : %1$s de %2$s à %3$s</string>
+    <string name="reservation_urgent">Urgence : le calendrier est ignoré, l’artisan intervient dès que possible.</string>
+    <string name="btn_reserve_slot">📅 Réserver un créneau</string>
+    <string name="btn_reserve">Réserver</string>
+    <string name="dialog_reserve_title">Réserver ce créneau ?</string>
+    <string name="msg_reserved">Créneau réservé, l’artisan a été prévenu</string>
+    <string name="err_slot_taken">Ce créneau vient d’être réservé par quelqu’un d’autre</string>
+    <string name="err_reserve_state">Réservation impossible pour cette demande</string>
+    <string name="err_reserve_already">Vous avez déjà un rendez-vous pour cette demande</string>
+    <string name="alert_slot_booked">Rendez-vous réservé par %1$s le %2$s de %3$s à %4$s.</string>
+    <string name="alert_reminder">Rappel : rendez-vous %1$s (%2$s) à %3$s avec %4$s (%5$s).</string>
+    <string name="reminder_today">aujourd’hui</string>
+    <string name="reminder_tomorrow">demain</string>
+
+    <!-- SOS -->
+    <string name="btn_sos">🆘 SOS urgence</string>
+    <string name="sos_title">SOS urgence</string>
+    <string name="sos_intro">Le SOS est envoyé aux artisans disponibles à moins de 5 km, du plus proche au plus éloigné.</string>
+    <string name="sos_hint_desc">Décrivez l’urgence en quelques mots</string>
+    <string name="sos_position_note">La position de votre téléphone est utilisée pour trouver les artisans les plus proches.</string>
+    <string name="btn_send_sos">🆘 Envoyer le SOS</string>
+    <string name="dialog_sos_title">Envoyer un SOS ?</string>
+    <string name="dialog_sos_msg">Les artisans disponibles à moins de 5 km seront alertés l’un après l’autre.</string>
+    <string name="err_sos_desc">Décrivez l’urgence (au moins 5 caractères)</string>
+    <string name="err_sos_address">Entrez l’adresse de l’intervention</string>
+    <string name="err_sos_position">Position indisponible : activez la localisation pour envoyer un SOS</string>
+    <string name="err_sos_none">Aucun artisan disponible à moins de 5 km pour ce métier. Essayez une demande classique.</string>
+    <string name="sos_wait_title">SOS en cours</string>
+    <string name="sos_wait_searching">SOS envoyé à %1$s (artisan n° %2$d). En attente de sa réponse…</string>
+    <string name="sos_wait_timer">Temps restant pour répondre : %1$d s</string>
+    <string name="sos_wait_accepted">✅ %1$s a accepté votre SOS et se prépare à intervenir.</string>
+    <string name="sos_wait_failed">Aucun artisan n’a répondu à votre SOS.</string>
+    <string name="sos_wait_next">Artisans déjà sollicités sans réponse : %1$d</string>
+    <string name="btn_follow_mission">Suivre l’intervention</string>
+    <string name="btn_classic_request">Faire une demande classique</string>
+    <string name="sos_advice_title">Conseil de sécurité</string>
+    <string name="advice_water">Coupez l’arrivée d’eau (robinet d’arrêt ou compteur) et éloignez les appareils électriques de l’eau.</string>
+    <string name="advice_electric">Coupez le disjoncteur général. Ne touchez ni aux fils dénudés ni aux appareils mouillés.</string>
+    <string name="advice_car">Garez-vous en sécurité, allumez les feux de détresse et sortez du véhicule si la route est dangereuse.</string>
+    <string name="advice_lock">Ne forcez pas la serrure. Restez à l’extérieur, dans un endroit sûr, en attendant l’artisan.</string>
+    <string name="advice_cooling">Éteignez l’appareil et ne touchez pas aux composants. En cas d’odeur de gaz, aérez et évitez toute flamme.</string>
+    <string name="advice_build">Éloignez-vous de la zone fragilisée et ne restez pas sous une structure qui menace de tomber.</string>
+    <string name="advice_default">Éloignez-vous de la zone dangereuse. En cas de danger pour les personnes, appelez le 198 (Protection civile) ou le 190 (SAMU).</string>
+    <string name="sos_card_title">🆘 SOS reçu</string>
+    <string name="sos_card_detail">%1$s · à %2$s\n%3$s\n%4$s</string>
+    <string name="sos_card_timer">Répondez dans %1$d s</string>
+    <string name="btn_sos_accept">✅ Accepter</string>
+    <string name="btn_sos_refuse">Refuser</string>
+    <string name="msg_sos_accepted">SOS accepté : démarrez la mission</string>
+    <string name="msg_sos_refused">SOS refusé, il passe à l’artisan suivant</string>
+    <string name="err_sos_expired">Délai dépassé : le SOS est passé à un autre artisan</string>
+    <string name="alert_sos_new">🆘 SOS %1$s à %2$s de vous. Répondez avant la fin du compte à rebours.</string>
+    <string name="alert_sos_expired">Vous n’avez pas répondu à temps : le SOS est passé à un autre artisan.</string>
+    <string name="alert_sos_none">Aucun artisan n’a répondu à votre SOS. Faites une demande classique ou réessayez.</string>
+    <string name="alert_sos_accepted">%1$s a accepté votre SOS. Suivez l’intervention dans « Mes demandes ».</string>
+    <!-- Historique et revenus -->
+    <string name="history_title">Mon historique</string>
+    <string name="history_desc">Vos données restent consultables sans connexion internet.</string>
+    <string name="history_requests">📋 Mes demandes</string>
+    <string name="history_requests_desc">Toutes vos demandes et leur état.</string>
+    <string name="history_missions">🔧 Mes missions</string>
+    <string name="history_missions_desc">Interventions acceptées, en cours ou terminées.</string>
+    <string name="history_invoices">🧾 Mes factures</string>
+    <string name="history_invoices_desc">Les factures générées à la fin des missions.</string>
+    <string name="history_claims">⚠ Mes réclamations</string>
+    <string name="history_claims_desc">Suivez l’état de vos réclamations.</string>
+    <string name="missions_history_empty">Aucune mission pour le moment.</string>
+    <string name="invoices_empty">Aucune facture pour le moment.</string>
+    <string name="invoices_total_client">Total payé : %1$s DT (%2$d factures)</string>
+    <string name="invoices_total_artisan">Revenus totaux : %1$s DT · ce mois : %2$s DT</string>
+    <string name="invoice_line">Facture n° %1$s · %2$s DT</string>
+    <string name="invoice_with">%1$s · %2$s</string>
+    <string name="revenue_value">%1$s DT</string>
+    <string name="btn_history">📜 Historique et revenus</string>
+
+    <!-- Statistiques admin -->
+    <string name="admin_stats">Statistiques</string>
+    <string name="admin_stats_desc">Utilisateurs, demandes, missions et réclamations.</string>
+    <string name="stats_title">Statistiques</string>
+    <string name="stats_desc">Vue d’ensemble de la plateforme.</string>
+    <string name="stats_section_users">Utilisateurs</string>
+    <string name="stats_clients">Clients</string>
+    <string name="stats_artisans">Artisans</string>
+    <string name="stats_verified">Artisans vérifiés</string>
+    <string name="stats_suspended">Comptes suspendus</string>
+    <string name="stats_section_requests">Demandes</string>
+    <string name="stats_requests_total">Demandes au total</string>
+    <string name="stats_requests_open">En attente ou en cours</string>
+    <string name="stats_requests_done">Terminées</string>
+    <string name="stats_requests_cancelled">Annulées</string>
+    <string name="stats_sos">SOS envoyés</string>
+    <string name="stats_section_missions">Missions</string>
+    <string name="stats_missions_total">Interventions démarrées</string>
+    <string name="stats_missions_done">Interventions terminées</string>
+    <string name="stats_revenue_total">Chiffre d’affaires (factures)</string>
+    <string name="stats_section_trust">Confiance</string>
+    <string name="stats_reviews">Avis</string>
+    <string name="stats_average">Note moyenne</string>
+    <string name="stats_claims_total">Réclamations</string>
+    <string name="stats_claims_open">Réclamations non clôturées</string>
+
+    <!-- Chat -->
+    <string name="btn_chat">💬 Discuter</string>
+    <string name="chat_with">Discussion avec %1$s</string>
+    <string name="chat_empty">Aucun message. Écrivez le premier !</string>
+    <string name="chat_hint">Votre message</string>
+    <string name="err_chat_empty">Écrivez un message</string>
+    <string name="err_chat_forbidden">Discussion possible seulement avec l’artisan ou le client d’une mission acceptée</string>
+    <string name="alert_new_message">Nouveau message de %1$s.</string>
+
+
 </resources>

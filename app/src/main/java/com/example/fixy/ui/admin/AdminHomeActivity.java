@@ -19,6 +19,8 @@ public class AdminHomeActivity extends BaseHomeActivity {
         ouvrir(R.id.cardMetiers, AdminListeActivity.MODE_METIERS);
         findViewById(R.id.cardReclamations).setOnClickListener(v ->
                 startActivity(new Intent(this, ReclamationsAdminActivity.class)));
+        findViewById(R.id.cardStats).setOnClickListener(v ->
+                startActivity(new Intent(this, StatsAdminActivity.class)));
     }
 
     private void ouvrir(int cardId, String mode) {
